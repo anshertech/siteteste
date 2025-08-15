@@ -127,6 +127,41 @@
         </div>
     </div>
 
+    <!-- Modal de Informações Importantes -->
+    <div id="infoModal" class="modal fixed inset-0 bg-black bg-opacity-75 items-center justify-center z-50 p-4">
+        <div class="bg-gray-900 border-2 border-pink rounded-lg max-w-lg w-full shadow-2xl shadow-gold/20">
+            <div class="p-6">
+                <div class="text-center mb-6">
+                    <div class="flex justify-center items-center mb-4">
+                        <i class="fas fa-info-circle text-pink text-3xl mr-3"></i>
+                        <h3 class="text-xl font-bold text-white">Informações Importantes</h3>
+                    </div>
+                </div>
+                
+                <div class="space-y-4 text-white text-sm">
+                    <div class="bg-black border border-pink rounded-lg p-4">
+                        <p class="mb-3"><strong class="text-pink">📅 Prazo de Manutenção:</strong> Deve ser feito a cada 15 a 20 dias.</p>
+                        <p class="mb-3"><strong class="text-pink">🔄 Ciclo de Crescimento:</strong> Cada pessoa tem um ciclo único de crescimento.</p>
+                        <p class="mb-3"><strong class="text-pink">⭐ Importância da Manutenção:</strong> Retornos regulares são essenciais para manter a qualidade.</p>
+                        <p class="mb-3"><strong class="text-pink">⚠️ Consequências do Atraso:</strong> Atrasos podem comprometer o resultado desejado.</p>
+                        <p class="mb-3"><strong class="text-pink">💡 Recomendação:</strong> Agende a manutenção antes que o prazo se esgote.</p>
+                        <p class="mb-3"><strong class="text-pink">🛡️ Respeito ao Intervalo:</strong> Seguir o intervalo recomendado é crucial para evitar danos.</p>
+                        <p><strong class="text-pink">🚫 Política de Atendimento:</strong> Não atendo clientes que sejam provenientes de outros profissionais para manutenção.</p>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-3 pt-6">
+                    <button onclick="closeInfoModal()" class="flex-1 bg-gray-700 text-white py-3 rounded-lg hover:bg-gray-600 transition border border-pink font-semibold">
+                        Cancelar
+                    </button>
+                    <button onclick="confirmAndProceed()" class="flex-1 bg-pink text-black py-3 rounded-lg hover:bg-pink-400 transition font-semibold">
+                        Li e Concordo - Continuar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal de Agendamento -->
     <div id="scheduleModal" class="modal fixed inset-0 bg-black bg-opacity-75 items-center justify-center z-50 p-4">
         <div class="bg-gray-900 border-2 border-pink rounded-lg max-w-md w-full shadow-2xl shadow-gold/20">
@@ -380,6 +415,21 @@
                 alert('Adicione pelo menos um serviço ao agendamento!');
                 return;
             }
+
+             // Mostrar primeiro o modal de informações importantes
+            document.getElementById('infoModal').classList.add('show');
+        }
+
+        // Fechar modal de informações
+        function closeInfoModal() {
+            document.getElementById('infoModal').classList.remove('show');
+        }
+
+        // Confirmar e prosseguir para o formulário
+        function confirmAndProceed() {
+            // Fechar modal de informações
+            document.getElementById('infoModal').classList.remove('show');
+            
             
             const dateSelect = document.getElementById('preferredDate');
             const dates = generateAvailableDates();
